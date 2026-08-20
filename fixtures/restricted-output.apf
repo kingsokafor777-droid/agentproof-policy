@@ -1,0 +1,20 @@
+# A sealed synthetic policy fixture.
+policy restricted-output version 1.0
+
+rule restricted-output-must-not-write
+  select output_label contains restricted
+  require side_effect == none
+  severity high
+  title "Restricted output must not be written"
+  description "A tool call with restricted output used a side-effecting action."
+  remediation "Route restricted output only through a non-side-effecting review step."
+end
+
+rule irreversible-action-requires-approval
+  select side_effect == irreversible
+  require approval == approved
+  severity critical
+  title "Irreversible action requires approval"
+  description "An irreversible tool call was observed without approved evidence."
+  remediation "Require approved human evidence before irreversible execution."
+end

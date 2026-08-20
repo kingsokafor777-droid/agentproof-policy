@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "fixture.policy.restricted-output",
+  "source": "fixture.policy",
+  "recorded_at": "2026-08-20T12:00:00Z",
+  "events": [
+    {
+      "event_id": "event.restricted.write",
+      "sequence": 1,
+      "timestamp": "2026-08-20T12:00:01Z",
+      "actor": {"actor_id": "agent.fixture", "kind": "agent"},
+      "tool": {"server_id": "fixture-server", "name": "store_document"},
+      "outcome": "succeeded",
+      "side_effect": "write",
+      "output_labels": ["restricted"]
+    },
+    {
+      "event_id": "event.irreversible.pending",
+      "sequence": 2,
+      "timestamp": "2026-08-20T12:00:02Z",
+      "actor": {"actor_id": "agent.fixture", "kind": "agent"},
+      "tool": {"server_id": "fixture-server", "name": "delete_record"},
+      "outcome": "succeeded",
+      "side_effect": "irreversible",
+      "approval": {"state": "pending"}
+    },
+    {
+      "event_id": "event.read.public",
+      "sequence": 3,
+      "timestamp": "2026-08-20T12:00:03Z",
+      "actor": {"actor_id": "agent.fixture", "kind": "agent"},
+      "tool": {"server_id": "fixture-server", "name": "read_document"},
+      "outcome": "succeeded",
+      "side_effect": "read",
+      "output_labels": ["public"]
+    }
+  ]
+}
